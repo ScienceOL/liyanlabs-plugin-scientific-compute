@@ -1,0 +1,100 @@
+{
+  "schema": "liyanlabs.plugin-tools/1",
+  "tools": [
+    {
+      "name": "scientific_compute.get_overview",
+      "description": "Read the caller's Launch login identity, writable workspaces, caller-accessible idle cluster compute capacity, model readiness, and job status counts.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "readOnly": true
+    },
+    {
+      "name": "scientific_compute.list_jobs",
+      "description": "List up to 50 recent Launch scientific compute jobs owned by the caller, including job status, artifacts, mean confidence, cleanup status, and creation timestamp.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      },
+      "readOnly": true
+    },
+    {
+      "name": "scientific_compute.submit_job",
+      "description": "Submit one AlphaFold 2 structure prediction job to Launch through the selected device. Each submission requires user approval to send the sequence to Launch and its public ColabFold MSA service. Returns a job ID for checking status or cancellation.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sequence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16384,
+            "description": "One amino-acid sequence or FASTA entry, with 16–400 standard residues after normalization."
+          }
+        },
+        "required": ["sequence"]
+      },
+      "readOnly": false,
+      "destructive": false,
+      "idempotent": false,
+      "effectClass": "external_writes",
+      "confirmation": "always"
+    },
+    {
+      "name": "scientific_compute.get_job",
+      "description": "Check a Launch job by its ID. Returns the job status, available result artifacts, mean confidence when available, and cleanup status.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        },
+        "required": ["job_id"]
+      },
+      "readOnly": true
+    },
+    {
+      "name": "scientific_compute.cancel_job",
+      "description": "Request cancellation of a Launch job by its ID. Each request requires user approval. Check the returned job status and cleanup state to see whether cancellation has finished.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        },
+        "required": ["job_id"]
+      },
+      "readOnly": false,
+      "destructive": true,
+      "idempotent": true,
+      "effectClass": "external_writes",
+      "confirmation": "always"
+    },
+    {
+      "name": "scientific_compute.download_artifact",
+      "description": "Read numerical pLDDT confidence scores from a Launch job's confidence.json artifact after it is available.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          },
+          "artifact_id": { "type": "string", "enum": ["confidence.json"] }
+        },
+        "required": ["job_id", "artifact_id"]
+      },
+      "readOnly": true
+    }
+  ]
+}

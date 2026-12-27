@@ -1,0 +1,10 @@
+bin/
+dist/
+client/dist/
+node_modules/
+coverage.out
+*.test
+*.exe
+.DS_Store
+__pycache__/
+*.pyc

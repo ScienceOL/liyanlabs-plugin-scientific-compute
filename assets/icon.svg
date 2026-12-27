@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-label="Launch">
+  <defs>
+    <linearGradient id="paper-upright" x1="6" y1="4" x2="21" y2="34" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D5D0C7"/>
+      <stop offset=".5" stop-color="#F3F0E9"/>
+      <stop offset="1" stop-color="#DFDBD2"/>
+    </linearGradient>
+    <linearGradient id="paper-base" x1="25" y1="28" x2="24" y2="41" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAF8F2"/>
+      <stop offset="1" stop-color="#E3DFD6"/>
+    </linearGradient>
+    <linearGradient id="paper-fold" x1="12" y1="35" x2="21" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9E978B"/>
+      <stop offset="1" stop-color="#D8D3C9"/>
+    </linearGradient>
+    <linearGradient id="paper-edge" x1="6" y1="4" x2="39" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C5AB82"/>
+      <stop offset=".55" stop-color="#EAD8BA"/>
+      <stop offset="1" stop-color="#A77D49"/>
+    </linearGradient>
+  </defs>
+  <path d="M6 41L18.3 27.1C18.8 29.1 19.5 30.6 21.2 31.5L43 28.9L27.7 40.5C27.2 40.9 26.7 41 26.1 41H6Z" fill="url(#paper-base)"/>
+  <path d="M6 41L18.3 27.1C18.8 29.1 19.5 30.6 21.2 31.5L6 41Z" fill="url(#paper-fold)"/>
+  <path d="M6 4L17.2 8.7C18.4 9.2 18.8 10.2 18.8 11.4V25.9C18.8 26.6 18.6 27.1 18.1 27.7L6 41V4Z" fill="url(#paper-upright)" stroke="#B9B2A6" stroke-width=".35" stroke-linejoin="round"/>
+  <path d="M6 4L17.2 8.7C18.4 9.2 18.8 10.2 18.8 11.4V25.9C18.8 26.6 18.6 27.1 18.1 27.7L6 41H26.1C26.7 41 27.2 40.9 27.7 40.5L43 28.9" stroke="url(#paper-edge)" stroke-width=".65" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

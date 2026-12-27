@@ -1,0 +1,16 @@
+{
+  "schema": "liyanlabs.plugin-configuration/1",
+  "title": "Connect Launch Scientific Compute",
+  "fields": [
+    {
+      "key": "backend_url",
+      "type": "text",
+      "format": "https_origin",
+      "label": "Backend URL",
+      "placeholder": "https://example.com",
+      "required": true,
+      "minLength": 8,
+      "maxLength": 256
+    }
+  ]
+}

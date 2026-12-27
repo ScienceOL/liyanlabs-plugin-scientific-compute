@@ -1,0 +1,26 @@
+{
+  "name": "liyanlabs-plugin-scientific-compute",
+  "version": "2.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Official standalone Launch Scientific Compute native plugin for LiyanLabs",
+  "scripts": {
+    "build:client": "node client/build.mjs",
+    "verify:bundle": "node tools/verify-bundle.mjs",
+    "build": "node build.mjs",
+    "typecheck": "tsc -p client/tsconfig.web.json --noEmit && tsc -p client/tsconfig.native.json --noEmit",
+    "test": "vitest run --config client/vitest.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "esbuild": "0.27.7",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}
